@@ -24,7 +24,7 @@
     <main class="doc">
         <div class="container">
             <h1>Privacy Policy</h1>
-            <p class="updated">Effective date: May 9, 2026 · Last updated: May 14, 2026</p>
+            <p class="updated">Effective date: May 9, 2026 · Last updated: November 27, 2026</p>
 
             <p>This Privacy Policy explains how <strong>Music AI</strong> ("we", "our", "us", or "the app"), an iOS application published by Alperen Çiftlikçi (the "Developer"), collects, processes, stores, shares, and protects your information when you download, install, and use the app on Apple devices distributed through the Apple App Store.</p>
 
@@ -56,20 +56,27 @@
             <p>These fields are forwarded to TemPolor as part of the API request that generates your audio. TemPolor returns the resulting audio file to our backend, which delivers it to your device. We retain the request payload only for the duration needed to deliver the result and to associate it with the resulting song record in your library.</p>
 
             <h2>1.3 Generated Content (Songs, Favorites, Playlists)</h2>
-            <p>Songs you generate are stored in <strong>Google Cloud Firestore</strong> under your anonymous identifier and contain: title, lyrics (if any), genre, mood, language, duration, audio URL (hosted by TemPolor's CDN), cover image URL, creation date, play count, and favorite status. Playlists you create store a name, description, and an ordered list of song IDs. This content is private to your anonymous ID; nothing is publicly browsable.</p>
+            <p>Songs you generate are stored in <strong>Google Cloud Firestore</strong> under your anonymous identifier and contain: title, lyrics (if any), genre, mood, language, duration, audio URL (hosted by TemPolor's CDN), cover image URL, creation date, play count, and favorite status. When you extend a song, the full extended track is stored in Google Cloud Storage for up to 30 days so your device can download it, and is then deleted automatically. Playlists you create store a name, description, and an ordered list of song IDs. This content is private to your anonymous ID; nothing is publicly browsable.</p>
 
             <h2>1.4 Subscription &amp; Purchase Data</h2>
-            <p>Subscriptions (Weekly Premium $7.99, Yearly Premium $39.99) are processed by <strong>Apple</strong> via StoreKit and the Apple ID associated with your device. We never see your payment card, billing address, or Apple ID credentials.</p>
-            <p>Purchase status is mirrored to <strong>RevenueCat</strong>, which acts as our subscription state-of-record. RevenueCat sends server-to-server webhook events (purchase, renewal, cancellation, refund, expiration) to our Cloud Functions backend, which updates a single boolean field <code>isPro</code> in your user record so the app and our backend can recognize your subscription. Stored fields include: subscription status (active / inactive), the active product identifier (weekly / yearly), and the timestamp of the most recent event.</p>
+            <p>Subscriptions (in the United States: Weekly Premium $6.99, Yearly Premium $49.99; prices in other countries are shown in your local currency in the app and on the App Store) and credit packs are processed by <strong>Apple</strong> via StoreKit and the Apple ID associated with your device. We never see your payment card, billing address, or Apple ID credentials.</p>
+            <p>Purchase status is mirrored to <strong>RevenueCat</strong>, which acts as our subscription state-of-record. RevenueCat sends server-to-server webhook events (purchase, renewal, cancellation, refund, expiration) to our Cloud Functions backend, which updates your user record so the app and our backend can recognize your subscription and your song credits. Stored fields include: subscription status (active / inactive), the active product identifier (weekly / yearly / credit pack), your credit balance, the subscription expiry and billing-issue dates, and the timestamp of the most recent event.</p>
 
-            <h2>1.5 Notifications</h2>
-            <p>Music AI may request permission to send local push notifications when a song you generated has finished processing (generation can take 60-120 seconds and you may leave the app in the meantime). Notifications are scheduled and delivered locally by iOS — we do not operate a push notification server, and we do not collect a device token.</p>
+            <h2>1.5 Notifications and Push Tokens</h2>
+            <p>If you allow notifications, your device receives a device token from Apple's push notification service, which we store on our server under your anonymous ID. We use it only to tell you that a song you started is ready or failed, that there is a problem with your subscription payment, and for other notifications you turn on. While a song is being made, a separate Live Activity token is used to update the Lock Screen card. To send notifications at your local time and in your language, we store your time zone, device language and App Store country. We do not collect your location.</p>
+            <p><strong>Ideas &amp; offers.</strong> "Song ideas &amp; offers" notifications are off by default. We send them only if you turn them on in Settings or on the in-app card; we keep the time you opted in, and you can turn them off at any time in Settings → Notifications. We send at most two reminder or idea notifications a week and respect your quiet hours. Subscribers do not receive reminder or marketing notifications.</p>
 
-            <h2>1.6 Diagnostics &amp; Crash Reports</h2>
-            <p>Firebase Crashlytics may collect anonymous crash stack traces and basic performance metrics (app cold-start time, screen render time). These reports do not contain personally identifying information and are used solely to diagnose bugs.</p>
+            <h2>1.6 Usage Analytics</h2>
+            <p>To improve the app we record, under your anonymous ID: the last day you opened the app, how many times a song was played for more than 30 seconds, taps on a notification, an idea or a widget, and whether you saw or used a welcome-back offer. These records are deleted when you delete your data. We use no third-party analytics, crash-reporting or advertising SDKs, and we do not sell data.</p>
 
             <h2>1.7 Local-Device Storage</h2>
             <p>The app stores the following <strong>locally on your device</strong> (not on our servers): your onboarding completion flag, your selected app appearance, the IDs of seed songs you favorited, and downloaded seed-song audio caches. This data is removed when you delete the app from your device.</p>
+
+            <h2>1.8 Feature Requests Board</h2>
+            <p>When you suggest a feature we store its title, description and the language you wrote it in. Suggestions are visible only to you until the developer reviews them. Approved suggestions are shown on the public board without your identifier and may be translated into other languages. Your unapproved suggestions and your votes are deleted when you delete your data; approved suggestions are no longer linked to you and stay on the board. Please do not include personal information; suggestions with links or contact details are not accepted.</p>
+
+            <h2>1.9 Reminders</h2>
+            <p>Birthday and special-day reminders (name and date) are stored only on your device and are never sent to our server. Their notifications are scheduled locally on your device.</p>
 
             <h2>2. Information We Do NOT Collect</h2>
             <ul>
@@ -90,14 +97,15 @@
                 <li><strong>Library persistence</strong> — to save your generated songs, favorites, and playlists so they survive across app launches and reinstalls (when restored via the same Firebase identifier).</li>
                 <li><strong>Subscription verification</strong> — to recognize that you have a valid Pro subscription so paid features (unlimited generations, all genres &amp; moods, priority generation, commercial use rights) unlock automatically.</li>
                 <li><strong>Abuse prevention</strong> — to enforce per-account rate limits (e.g. 100 song generations / hour, 200 lyric generations / hour) and detect fraud.</li>
-                <li><strong>Quality improvements</strong> — to diagnose crashes and performance issues so we can fix them.</li>
+                <li><strong>Quality improvements</strong> — to understand which features are used (see Usage Analytics) and to fix problems.</li>
+                <li><strong>Notifications</strong> — to tell you when your song is ready, about payment problems, and, only if you opt in, song ideas and offers.</li>
             </ul>
 
             <h2>4. Legal Basis for Processing (EEA / UK Users)</h2>
             <p>If you are located in the European Economic Area or the United Kingdom, our legal bases under the GDPR are:</p>
             <ul>
                 <li><strong>Performance of a contract</strong> — for processing necessary to deliver the song-generation service you requested (Articles 6(1)(b)).</li>
-                <li><strong>Legitimate interest</strong> — for crash diagnostics and abuse prevention (Article 6(1)(f)). You may object to processing on this basis at any time.</li>
+                <li><strong>Legitimate interest</strong> — for usage analytics and abuse prevention (Article 6(1)(f)). You may object to processing on this basis at any time.</li>
                 <li><strong>Consent</strong> — for sending notifications (Article 6(1)(a)) and for the AI-generation disclosure presented before your first generation. You can withdraw notification consent at any time in iOS Settings → Music AI.</li>
             </ul>
 
@@ -105,7 +113,7 @@
             <p>The app relies on the following providers to function. Each is a separate data controller for the data described:</p>
             <ul>
                 <li><strong>Apple Inc.</strong> — App Store distribution, in-app purchase processing, push notifications. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></li>
-                <li><strong>Google LLC (Firebase)</strong> — Authentication, Firestore, Cloud Functions, Crashlytics, App Check. Data centers in the United States. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+                <li><strong>Google LLC (Firebase)</strong> — Authentication, Firestore, Cloud Functions, Cloud Storage, App Check. Data centers in the United States. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
                 <li><strong>RevenueCat, Inc.</strong> — Subscription state synchronization. United States. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
                 <li><strong>TemPolor</strong> — AI music generation engine that produces the audio for your text prompts. No audio uploads are sent. <a href="https://platform.tempolor.com" target="_blank" rel="noopener">platform.tempolor.com</a></li>
             </ul>
@@ -119,7 +127,8 @@
                 <li><strong>Anonymous account &amp; library content.</strong> Retained for as long as the account is in active use. Inactive accounts (no app launch for 24 months) are flagged for deletion.</li>
                 <li><strong>Subscription state.</strong> Retained while your subscription is active and for up to 7 years afterward to comply with tax and accounting obligations.</li>
                 <li><strong>Generation request payloads.</strong> Deleted from our backend within 24 hours of a successful response.</li>
-                <li><strong>Crash reports.</strong> Retained for 90 days.</li>
+                <li><strong>Extended song files.</strong> Deleted automatically 30 days after they are made.</li>
+                <li><strong>Notification tokens, preferences, usage and notification records.</strong> Deleted when you use Settings → "Delete All Data". That option also deletes your songs, playlists, unapproved suggestions and votes from our server, and clears the preferences, reminders and widget data on your device. A paid subscription, which continues through Apple, is kept in a separate record until it ends.</li>
                 <li><strong>Cloud Functions logs.</strong> Retained for 30 days for debugging purposes.</li>
             </ul>
 
