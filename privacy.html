@@ -24,7 +24,7 @@
     <main class="doc">
         <div class="container">
             <h1>Privacy Policy</h1>
-            <p class="updated">Effective date: May 9, 2026 · Last updated: November 27, 2026</p>
+            <p class="updated">Effective date: May 9, 2026 · Last updated: November 29, 2026</p>
 
             <p>This Privacy Policy explains how <strong>Music AI</strong> ("we", "our", "us", or "the app"), an iOS application published by Alperen Çiftlikçi (the "Developer"), collects, processes, stores, shares, and protects your information when you download, install, and use the app on Apple devices distributed through the Apple App Store.</p>
 
@@ -56,7 +56,10 @@
             <p>These fields are forwarded to TemPolor as part of the API request that generates your audio. TemPolor returns the resulting audio file to our backend, which delivers it to your device. We retain the request payload only for the duration needed to deliver the result and to associate it with the resulting song record in your library.</p>
 
             <h2>1.3 Generated Content (Songs, Favorites, Playlists)</h2>
-            <p>Songs you generate are stored in <strong>Google Cloud Firestore</strong> under your anonymous identifier and contain: title, lyrics (if any), genre, mood, language, duration, audio URL (hosted by TemPolor's CDN), cover image URL, creation date, play count, and favorite status. When you extend a song, the full extended track is stored in Google Cloud Storage for up to 30 days so your device can download it, and is then deleted automatically. Playlists you create store a name, description, and an ordered list of song IDs. This content is private to your anonymous ID; nothing is publicly browsable.</p>
+            <p>Songs you generate are stored in <strong>Google Cloud Firestore</strong> under your anonymous identifier and contain: title, lyrics (if any), genre, mood, language, duration, audio URL (hosted by TemPolor's CDN), cover image URL, creation date, play count, and favorite status. When you extend a song, the full extended track is stored in Google Cloud Storage for up to 30 days so your device can download it, and is then deleted automatically. When you make a karaoke version, the instrumental track may be stored in Google Cloud Storage the same way, for up to 30 days, and is then deleted automatically. WAV downloads and lyric videos are made on demand for your device and are not kept as separate copies on our server. Playlists you create store a name, description, and an ordered list of song IDs. This content is private to your anonymous ID; nothing is publicly browsable unless you choose to share it.</p>
+
+            <h2>1.3.1 Shared Song Pages</h2>
+            <p>If you tap <em>Share link</em> on a song, we create a public web page for that song only. The page shows the song title, genre and mood, the cover image, the lyrics and the audio, so that anyone you send the link to can listen without the app. To make the page we keep a copy of the audio file and cover image in a private Google Cloud Storage bucket; visitors receive them through short-lived signed links. The page does not show your identifier or any other account details, is marked so that search engines do not index it, and counts how many times it is opened. You can remove the link at any time from the app, which deletes the page and its copies; using Settings → "Delete All Data" removes all your shared pages too.</p>
 
             <h2>1.4 Subscription &amp; Purchase Data</h2>
             <p>Subscriptions (in the United States: Weekly Premium $6.99, Yearly Premium $49.99; prices in other countries are shown in your local currency in the app and on the App Store) and credit packs are processed by <strong>Apple</strong> via StoreKit and the Apple ID associated with your device. We never see your payment card, billing address, or Apple ID credentials.</p>
@@ -115,19 +118,21 @@
                 <li><strong>Apple Inc.</strong> — App Store distribution, in-app purchase processing, push notifications. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></li>
                 <li><strong>Google LLC (Firebase)</strong> — Authentication, Firestore, Cloud Functions, Cloud Storage, App Check. Data centers in the United States. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
                 <li><strong>RevenueCat, Inc.</strong> — Subscription state synchronization. United States. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
-                <li><strong>TemPolor</strong> — AI music generation engine that produces the audio for your text prompts. No audio uploads are sent. <a href="https://platform.tempolor.com" target="_blank" rel="noopener">platform.tempolor.com</a></li>
+                <li><strong>TemPolor</strong> — AI music generation engine that produces the audio for your text prompts, and the song tools built on it (extend, cover, fix a line, karaoke, WAV). No audio uploads are sent. <a href="https://platform.tempolor.com" target="_blank" rel="noopener">platform.tempolor.com</a></li>
+                <li><strong>fal.ai (Features &amp; Labels, Inc.)</strong> — Only when you make a karaoke version and our music provider cannot remove the vocals itself: the audio file of that song (no prompt, lyrics or identifier) is sent to fal.ai, which separates the instruments from the vocals and returns them to our backend. fal.ai keeps no copy of the request and deletes its result files within 24 hours. United States. <a href="https://fal.ai/legal/privacy-policy" target="_blank" rel="noopener">fal.ai/legal/privacy-policy</a></li>
             </ul>
             <p>We have engaged each of these providers under their standard data-processing terms. We do not sell or rent your data to any third party for advertising or marketing purposes.</p>
 
             <h2>6. International Data Transfers</h2>
-            <p>Our backend (Google Cloud Functions, Firestore) and our subprocessors (RevenueCat, TemPolor) operate primarily in the <strong>United States</strong>. By using Music AI from outside the United States, you acknowledge that your information will be transferred to and processed in the United States, which may have different data-protection laws than your jurisdiction. Where required, we rely on Standard Contractual Clauses approved by the European Commission to legitimize these transfers.</p>
+            <p>Our backend (Google Cloud Functions, Firestore) and our subprocessors (RevenueCat, TemPolor, fal.ai) operate primarily in the <strong>United States</strong>. By using Music AI from outside the United States, you acknowledge that your information will be transferred to and processed in the United States, which may have different data-protection laws than your jurisdiction. Where required, we rely on Standard Contractual Clauses approved by the European Commission to legitimize these transfers.</p>
 
             <h2>7. Data Retention</h2>
             <ul>
                 <li><strong>Anonymous account &amp; library content.</strong> Retained for as long as the account is in active use. Inactive accounts (no app launch for 24 months) are flagged for deletion.</li>
                 <li><strong>Subscription state.</strong> Retained while your subscription is active and for up to 7 years afterward to comply with tax and accounting obligations.</li>
                 <li><strong>Generation request payloads.</strong> Deleted from our backend within 24 hours of a successful response.</li>
-                <li><strong>Extended song files.</strong> Deleted automatically 30 days after they are made.</li>
+                <li><strong>Extended song and karaoke files.</strong> Deleted automatically 30 days after they are made.</li>
+                <li><strong>Shared song pages.</strong> Kept until you remove the link or delete your data.</li>
                 <li><strong>Notification tokens, preferences, usage and notification records.</strong> Deleted when you use Settings → "Delete All Data". That option also deletes your songs, playlists, unapproved suggestions and votes from our server, and clears the preferences, reminders and widget data on your device. A paid subscription, which continues through Apple, is kept in a separate record until it ends.</li>
                 <li><strong>Cloud Functions logs.</strong> Retained for 30 days for debugging purposes.</li>
             </ul>
