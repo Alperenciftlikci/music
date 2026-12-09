@@ -24,7 +24,7 @@
     <main class="doc">
         <div class="container">
             <h1>Privacy Policy</h1>
-            <p class="updated">Effective date: May 9, 2026 · Last updated: November 29, 2026</p>
+            <p class="updated">Effective date: May 9, 2026 · Last updated: December 9, 2026</p>
 
             <p>This Privacy Policy explains how <strong>Music AI</strong> ("we", "our", "us", or "the app"), an iOS application published by Alperen Çiftlikçi (the "Developer"), collects, processes, stores, shares, and protects your information when you download, install, and use the app on Apple devices distributed through the Apple App Store.</p>
 
@@ -60,6 +60,12 @@
 
             <h2>1.3.1 Shared Song Pages</h2>
             <p>If you tap <em>Share link</em> on a song, we create a public web page for that song only. The page shows the song title, genre and mood, the cover image, the lyrics and the audio, so that anyone you send the link to can listen without the app. To make the page we keep a copy of the audio file and cover image in a private Google Cloud Storage bucket; visitors receive them through short-lived signed links. The page does not show your identifier or any other account details, is marked so that search engines do not index it, and counts how many times it is opened. You can remove the link at any time from the app, which deletes the page and its copies; using Settings → "Delete All Data" removes all your shared pages too.</p>
+
+            <h2>1.3.2 Audio Files You Choose (Vocal Remover, Stem Splitter)</h2>
+            <p>Vocal Remover and Stem Splitter work on an audio file you pick from your device (MP3, M4A or WAV, up to 20 MB). Before you can pick one, you confirm that you own the recording or have the rights to use it. The file is uploaded to our private Google Cloud Storage and sent to our music provider (see section 5), which splits it into tracks; no prompt, name or other identifier goes with it. The resulting tracks are copied to our private storage and downloaded to your device. Our storage deletes the uploaded file and the tracks after 30 days, and the provider deletes its copies within 14 days. The tracks stay on your device until you remove them. We do not use these files for anything else.</p>
+
+            <h2>1.3.3 Lyrics Translation (Change Language)</h2>
+            <p>When you use Change Language, the app first translates the lyrics on your device with Apple's Translation framework. Only if your device cannot translate into the language you chose, the lyrics text and the two language names (no audio and no identifier) are sent through our backend to <strong>fal.ai</strong>, which uses an AI language model to translate them, and the translation is returned to you to review and edit. We do not store the translation request.</p>
 
             <h2>1.4 Subscription &amp; Purchase Data</h2>
             <p>Subscriptions (in the United States: Weekly Premium $6.99, Yearly Premium $49.99; prices in other countries are shown in your local currency in the app and on the App Store) and credit packs are processed by <strong>Apple</strong> via StoreKit and the Apple ID associated with your device. We never see your payment card, billing address, or Apple ID credentials.</p>
@@ -118,8 +124,8 @@
                 <li><strong>Apple Inc.</strong> — App Store distribution, in-app purchase processing, push notifications. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></li>
                 <li><strong>Google LLC (Firebase)</strong> — Authentication, Firestore, Cloud Functions, Cloud Storage, App Check. Data centers in the United States. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
                 <li><strong>RevenueCat, Inc.</strong> — Subscription state synchronization. United States. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
-                <li><strong>TemPolor</strong> — AI music generation engine that produces the audio for your text prompts, and the song tools built on it (extend, cover, fix a line, karaoke, WAV). No audio uploads are sent. <a href="https://platform.tempolor.com" target="_blank" rel="noopener">platform.tempolor.com</a></li>
-                <li><strong>fal.ai (Features &amp; Labels, Inc.)</strong> — Only when you make a karaoke version and our music provider cannot remove the vocals itself: the audio file of that song (no prompt, lyrics or identifier) is sent to fal.ai, which separates the instruments from the vocals and returns them to our backend. fal.ai keeps no copy of the request and deletes its result files within 24 hours. United States. <a href="https://fal.ai/legal/privacy-policy" target="_blank" rel="noopener">fal.ai/legal/privacy-policy</a></li>
+                <li><strong>TemPolor</strong> — AI music generation engine that produces the audio for your text prompts, and the song tools built on it (extend, cover, fix a line, karaoke, WAV). When you use Vocal Remover or Stem Splitter, it also receives the audio file you chose (see section 1.3.2) and deletes it within 14 days. <a href="https://platform.tempolor.com" target="_blank" rel="noopener">platform.tempolor.com</a></li>
+                <li><strong>fal.ai (Features &amp; Labels, Inc.)</strong> — Only when you make a karaoke version and our music provider cannot remove the vocals itself: the audio file of that song (no prompt, lyrics or identifier) is sent to fal.ai, which separates the instruments from the vocals and returns them to our backend. fal.ai keeps no copy of the request and deletes its result files within 24 hours. Also, only when you use Change Language and your device cannot translate the lyrics itself: the lyrics text and the language names are sent to fal.ai, which translates them with an AI language model (see section 1.3.3). United States. <a href="https://fal.ai/legal/privacy-policy" target="_blank" rel="noopener">fal.ai/legal/privacy-policy</a></li>
             </ul>
             <p>We have engaged each of these providers under their standard data-processing terms. We do not sell or rent your data to any third party for advertising or marketing purposes.</p>
 
